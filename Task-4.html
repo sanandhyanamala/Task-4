@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // Task 1 — Basic Function
+        // Create a function called welcomeUser.
+        // Requirements:
+        // Accept name
+        // Print:
+        // Welcome Naveen
+        // Example:
+        // welcomeUser("Naveen")
+
+        // ANS:-
+        function welcomeUser(name) {
+            console.log("welcome " + name);
+        }
+        welcomeUser("Naveen");
+
+        // Task 2 — Parameter + Return
+        // Create a function squareNumber.
+        // Requirements:
+        // Accept one number
+        // Return square value
+        // Example:
+        // squareNumber(5)
+        // Output:
+        // 25
+
+        // ANS:-
+        function squareNumber(num) {
+            return num * num;
+        }
+        console.log(squareNumber(5));
+
+        // Task 3 — Object Function
+        // Create an object:
+        // {
+        // name : "Rahul",
+        // salary : 50000
+        // }
+        // Requirements:
+        // Create a function:
+        // employeeBonus(bonus)
+        // Output:
+        // Rahul
+        // 55000
+
+        // ANS:-
+        let employee = {
+            name: "sai",
+            salary: 50000
+        };
+        function employeeBonus(bonus) {
+            console.log(employee.name);
+            console.log(employee.salary + bonus);
+        }
+        employeeBonus(5000)
+
+        // Task 4 — Scope Checking
+        // Inside a function:
+        // Create var
+        // Create let
+        // Create const
+        // Requirements:
+        // Try accessing them outside block
+        // Observe which works and which gives error
+
+        // ANS:-
+        function test() {
+            if (true) {
+                var a = 10;
+                let b = 20;
+                const c = 30;
+
+                console.log(a);
+                console.log(b);
+                console.log(c);
+            }
+            console.log(a);
+        }
+        test();
+
+        // Task 5 — Arrow Function
+        // Convert this into arrow function:
+        // function add(a,b){
+        // console.log(a+b);
+        // }
+
+        // ANS:-
+        let add = (a, b) => {
+            console.log(a + b);
+        }
+        add(5, 3);
+
+        // Task 6 — Callback Function
+        // Create:
+        // multiply
+        // calculator
+        // Requirements:
+        // calculator should accept:
+        // callback function
+        // two numbers
+        // Example:
+        // calculator(multiply,5,2)
+        // Output:
+        // 10
+
+        // ANS:-
+        function multiply(a, b) {
+            return a * b;
+        }
+        function calculator(callback, x, y) {
+            console.log(callback(x, y));
+        }
+        calculator(multiply, 5, 2);
+
+        // Task 7 — Generator Function
+        // Create generator function offers.
+        // Requirements:
+        // Yield:
+        // "50% OFF"
+        // "Free Delivery"
+        // "Cashback"
+        // Use:
+        // next()
+        // to print values one by one.
+
+        // ANS:-
+        function* offers() {
+            yield "50% OFF";
+            yield "Free Delivery";
+            yield "cashback";
+        }
+        let data = offers();
+        console.log(data.next().value);
+        console.log(data.next().value);
+        console.log(data.next().value);
+
+        // Task 8 — Default Parameter
+        // Create:
+        // student(name,course="JavaScript")
+        // Requirements:
+        // If course not passed,
+        // default should become "JavaScript".
+
+        // ANS:-
+        function student(name, course = "javascript") {
+            console.log(name);
+            console.log(course);
+        }
+        student("sooraj");
+
+        // Task 9 — Currying
+        // Create currying function for multiplication.
+        // Example:
+        // multi(2)(3)(4)
+        // Output:
+        // 24
+
+        // ANS:-
+        function multi(a) {
+            return function (b) {
+                return function (c) {
+                    return a * b * c;
+                }
+            }
+        }
+        console.log(multi(2)(3)(4));
+
+        // Task 10 — Spread Operator
+        // Merge these arrays:
+        // [1,2,3]
+        // [4,5,6]
+        // Final Output:
+        // [1,2,3,4,5,6]
+
+        // ANS:-
+        let arr1 = [1, 2, 3];
+        let arr2 = [4, 5, 6];
+
+        let result = [...arr1, ...arr2];
+        console.log(result);
+
+
+        // Task 11 — Object Spread
+        // Merge two objects:
+        // {name:"Navi"}
+        // {role:"Developer"}
+        // Final Output:
+        // {
+        // name:"Navi",
+        // role:"Developer"
+        // }
+
+        // ANs:-
+        let obj1 = {
+            name: "Si Teja"
+        };
+        let obj2 = {
+            role: "Developer"
+        };
+        let finalObj = { ...obj1, ...obj2 };
+        console.log(finalObj);
+
+
+        // Task 12 — Rest Operator
+        // Create function:
+        // numbers(...num)
+        // Requirements:
+        // Print all numbers
+        // Print total sum
+        // Example:
+        // numbers(1,2,3,4)
+        // Output:
+        // [1,2,3,4]
+        // 10
+
+        // ANS:-
+        function number(...num) {
+            console.log(num);
+            let sum = 0;
+            for (let n of num) {
+                sum += n;
+            }
+            console.log(sum);
+        }
+        number(1, 2, 3, 4);
+
+        // Mini Challenge 🔥
+        // Create one small Student Management System using:
+        // function
+        // callback
+        // object
+        // array
+        // spread operator
+        // rest operator
+        // Features:
+        // Add student
+        // Print students
+        // Calculate marks
+        // Add bonus marks
+
+        // ANS:-
+        let students = [];
+        function addStudent(name, marks) {
+            let student = {
+                name,
+                marks
+            };
+            students.push(student);
+        }
+        function printStudents() {
+            console.log(students);
+        }
+        function calculateMarks(callback) {
+            for (let s of students) {
+                console.log(s.name, callback(s.marks));
+            }
+        }
+        function bonusMarks(mark) {
+            return mark + 5;
+        }
+        addStudent("Mukesh", 80);
+        addStudent("Revanth", 90);
+        printStudents();
+        calculateMarks(bonusMarks);
+    </script>
+</body>
+
+</html>
